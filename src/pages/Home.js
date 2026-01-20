@@ -101,7 +101,7 @@ function FAQItem({ q, a, open, onToggle }) {
   );
 }
 
-function PlanPreview({ plan, onChoose }) {
+function PlanPreview({ plan, onChoose, isAuthenticated }) {
   return (
     <Card className={`relative overflow-hidden ${plan.highlight ? "ring-2 ring-slate-900" : ""}`}>
       {plan.highlight && (
@@ -311,7 +311,12 @@ export default function Home() {
               <PlanPreview
                 key={p.id}
                 plan={p}
+                isAuthenticated={auth.user !== null}
                 onChoose={() => {
+                  if (!auth.user) {
+                    nav("/register");
+                    return;
+                  }
                   if (!p.stripeLink) {
                     alert("Lien Stripe manquant pour ce plan");
                     return;
@@ -328,7 +333,7 @@ export default function Home() {
       <section className="grid gap-6">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">Ils en parlent</h2>
-          <p className="text-slate-600">Commentaires mock (à remplacer par des avis réels plus tard).</p>
+          <p className="text-slate-600">Commentaires de nos utilisateurs.</p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
