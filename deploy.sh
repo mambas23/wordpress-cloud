@@ -28,13 +28,28 @@ if [ "$ENV" = "prod" ]; then
     npm run build
     echo "✅ Frontend buildé dans ./build/"
 
-    # Instructions pour le backend
+    # Copier .env dans api/
     echo ""
-    echo "📋 Étapes manuelles pour le backend:"
-    echo "   1. cd api"
-    echo "   2. Copier .env dans api/: cp ../.env api/.env"
-    echo "   3. Redémarrer l'API: sudo systemctl restart wp-cloud-api"
-    echo "   4. Vérifier les logs: sudo journalctl -u wp-cloud-api -f"
+    echo "📋 Configuration backend..."
+    cp .env api/.env
+    echo "✅ Variables copiées dans api/.env"
+
+    # Installer le service si nécessaire
+    if ! systemctl is-active --quiet wp-cloud-api; then
+        echo ""
+        echo "⚠️  Le service wp-cloud-api n'est pas actif"
+        echo "   Pour l'installer: ./install-service.sh"
+        echo "   Ou manuellement: sudo cp api/wp-cloud-api.service /etc/systemd/system/ && sudo systemctl enable --now wp-cloud-api"
+    else
+        echo ""
+        echo "🔄 Redémarrage du service..."
+        sudo systemctl restart wp-cloud-api
+        echo "✅ Service redémarré"
+
+        echo ""
+        echo "📊 Status du service:"
+        sudo systemctl status wp-cloud-api --no-pager -l
+    fi
 
 elif [ "$ENV" = "dev" ]; then
     echo "🔧 Mode DÉVELOPPEMENT"
