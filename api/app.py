@@ -32,11 +32,21 @@ logger = logging.getLogger(__name__)
 
 # Configuration Flask
 app = Flask(__name__)
+
+# Configuration CORS - Autorise localhost ET le domaine de production
+allowed_origins = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "https://wordpress-all-in.shop",
+    "http://wordpress-all-in.shop"
+]
+
 CORS(app, resources={
     r"/api/*": {
-        "origins": ["http://localhost:3000", "http://localhost:3001"],
+        "origins": allowed_origins,
         "methods": ["GET", "POST", "DELETE", "OPTIONS"],
-        "allow_headers": ["Content-Type", "Authorization"]
+        "allow_headers": ["Content-Type", "Authorization"],
+        "supports_credentials": True
     }
 })
 
@@ -488,7 +498,7 @@ def send_support_email():
             <p>{message_text.replace(chr(10), '<br>')}</p>
             <hr>
             <p style="color: #666; font-size: 12px;">
-              Envoyé depuis WP Cloud Support - {os.getenv('FRONTEND_URL', 'http://141.95.162.110:3000')}
+              Envoyé depuis WP Cloud Support - https://wordpress-all-in.shop
             </p>
           </body>
         </html>
