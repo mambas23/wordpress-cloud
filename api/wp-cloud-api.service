@@ -1,0 +1,15 @@
+[Unit]
+Description=WordPress Cloud API
+After=network.target
+
+[Service]
+Type=simple
+User=debian
+WorkingDirectory=/home/debian/testdocker/wordpress-cloud/api
+Environment="PATH=/usr/bin:/usr/local/bin"
+ExecStart=/usr/bin/python3 /home/debian/testdocker/wordpress-cloud/api/app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
